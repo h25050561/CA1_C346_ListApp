@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {StatusBar, Button, SectionList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import { datasource } from './Data.js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {format} from 'date-fns';
 
 const styles = StyleSheet.create({
 	textStyle: {
@@ -10,6 +11,7 @@ const styles = StyleSheet.create({
    		textAlign: 'left',
  	 },
    opacityStyle: {
+        marginHorizontal: 10,
       borderWidth: 1,
    },
    headerText: {
@@ -19,6 +21,13 @@ const styles = StyleSheet.create({
     fontWeight:'bold',
     fontFamily:'impact'
   },
+    descriptionText: {
+        fontSize: 15,
+        textAlign: 'left',
+        color: 'gray',
+        margin: 10,
+
+    }
 });
 
 const Home = ({navigation}) => {
@@ -44,11 +53,13 @@ const Home = ({navigation}) => {
     onPress={()=>
       {
           let datastr = JSON.stringify(mydata);
-        navigation.navigate("Edit",{index:index, type:section.title, name:item.name, datastring: datastr})
+        navigation.navigate("Edit",{index:index, type:section.title, name:item.name, desc:item.desc, dDate:item.dDate, datastring: datastr})
       }
     }
     >
     <Text style={styles.textStyle}>{item.name}</Text>
+        <Text style={styles.descriptionText}>Description: {item.desc}</Text>
+        <Text style={styles.descriptionText}>Due Date: {format(item.dDate, "dd/MM/yyyy")}</Text>
     </TouchableOpacity>
     );
   };
@@ -56,10 +67,12 @@ const Home = ({navigation}) => {
    return (
     <View style={{marginTop:40}}>
       <StatusBar/>
-	  <Button title='Add Task' onPress={()=>{
-          let datastr = JSON.stringify(mydata);
-          navigation.navigate("Add", {datastring: datastr})
-      }}/>
+	  <View style={{paddingHorizontal:20, paddingBottom:20}}>
+          <Button title='Add Task' onPress={()=>{
+              let datastr = JSON.stringify(mydata);
+              navigation.navigate("Add", {datastring: datastr})
+          }}/>
+      </View>
       <SectionList sections={mydata} renderItem={renderItem}
       renderSectionHeader={({section:{title,bgcolor}})=>(
       <Text style={[styles.headerText,{backgroundColor:bgcolor}]}>

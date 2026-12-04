@@ -16,7 +16,7 @@ const Edit = ({navigation, route}) => {
     }
 
     return (
-        <View style={{marginTop: 40}}>
+        <View style={{marginTop: 40, paddingHorizontal: 10}}>
             <Text>Task name:</Text>
             <TextInput value={tName} style={{borderWidth: 1}} onChangeText={(text) => setTName(text)}/>
             <Text>Description:</Text>

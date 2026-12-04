@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import {StatusBar, Button, SectionList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {StatusBar, Button, SectionList, StyleSheet, Text, TouchableOpacity, View, Alert} from 'react-native';
 import { datasource } from './Data.js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {format} from 'date-fns';
@@ -65,12 +65,21 @@ const Home = ({navigation}) => {
   };
 
    return (
-    <View style={{marginTop:40}}>
+    <View style={{marginTop:40, height:'95%'}}>
       <StatusBar/>
 	  <View style={{paddingHorizontal:20, paddingBottom:20}}>
           <Button title='Add Task' onPress={()=>{
               let datastr = JSON.stringify(mydata);
               navigation.navigate("Add", {datastring: datastr})
+          }}/>
+          <Button title='Overall Status' onPress={()=>{
+              let lowPriority = mydata[0].data.length;
+              let highPriority = mydata[1].data.length;
+              let total = lowPriority + highPriority;
+              Alert.alert('Total task count: ' + total, 'Low Priority tasks: ' + lowPriority + ' (' + (lowPriority / total * 100).toFixed(1) + '%)\nHigh Priority tasks: ' + highPriority + ' (' + (highPriority / total * 100).toFixed(1) + '%)',
+                  [{
+                  text: "Ok"
+                  }]);
           }}/>
       </View>
       <SectionList sections={mydata} renderItem={renderItem}
